@@ -1,0 +1,329 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Travixis Design System — Travel Operating System
+   All colors in HSL. Tokens only — never hard-coded in components. */
+
+@layer base {
+  :root {
+    /* Brand */
+    --background: 210 40% 98%;          /* #F8FAFC off-white */
+    --foreground: 222 47% 11%;          /* #0F172A navy/slate */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 211 80% 22%;             /* #0B3A66 deep travel blue */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 211 80% 95%;
+
+    --accent: 199 100% 56%;             /* #1FB6FF sky cyan */
+    --accent-foreground: 222 47% 11%;
+    --accent-soft: 199 100% 94%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 15%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --success: 142 71% 36%;             /* #16A34A */
+    --success-foreground: 0 0% 100%;
+    --success-soft: 142 71% 94%;
+
+    --warning: 38 92% 50%;              /* #F59E0B */
+    --warning-foreground: 222 47% 11%;
+    --warning-soft: 38 92% 94%;
+
+    --destructive: 0 73% 51%;           /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 0 73% 95%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 199 100% 56%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(211 80% 22%) 0%, hsl(211 70% 30%) 50%, hsl(199 80% 40%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(199 100% 56%), hsl(199 100% 70%));
+    --gradient-soft: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(199 100% 97%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(211 80% 22% / 0.05);
+    --shadow-card: 0 4px 16px -4px hsl(211 80% 22% / 0.08);
+    --shadow-elevated: 0 12px 32px -12px hsl(211 80% 22% / 0.18);
+    --shadow-glow: 0 0 0 4px hsl(199 100% 56% / 0.15);
+
+    /* Motion */
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 211 80% 22%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 199 100% 56%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 100% 56%;
+    --primary-foreground: 222 47% 11%;
+    --primary-soft: 211 50% 18%;
+    --accent: 199 100% 56%;
+    --accent-foreground: 222 47% 11%;
+    --accent-soft: 211 50% 18%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 142 50% 15%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 47% 11%;
+    --warning-soft: 38 50% 15%;
+    --destructive: 0 73% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 0 50% 18%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 199 100% 56%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  /* Editorial typography — Apple × Linear × Aman */
+  h1 { @apply tracking-tight; letter-spacing: -0.025em; font-feature-settings: "ss01", "cv11", "kern"; }
+  h2 { @apply tracking-tight; letter-spacing: -0.018em; }
+  h3, h4 { @apply tracking-tight; letter-spacing: -0.012em; }
+  /* Editorial rhythm: lift micro/helper text readability without bulking layout */
+  p { line-height: 1.62; }
+  .text-xs   { font-size: 12.5px; line-height: 1.55; letter-spacing: 0.003em; }
+  .text-\[11px\], .text-\[11\.5px\] { line-height: 1.5; letter-spacing: 0.008em; }
+  .text-\[10px\], .text-\[10\.5px\] { letter-spacing: 0.07em; }
+  .text-muted-foreground { font-weight: 400; }
+  /* Section heading rhythm — confident, never compressed */
+  .editorial-h2 { letter-spacing: -0.022em; line-height: 1.08; }
+}
+
+@layer utilities {
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-soft { background: var(--gradient-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .transition-base { transition: var(--transition-base); }
+  .transition-premium { transition: all 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+
+  /* Ambient hero motion — extremely subtle */
+  .hero-dots {
+    background-image: radial-gradient(circle at 20% 20%, hsl(0 0% 100% / 0.9) 1px, transparent 1px);
+    background-size: 26px 26px;
+    animation: hero-drift 28s linear infinite;
+    opacity: 0.18;
+  }
+  @keyframes hero-drift {
+    0%   { background-position: 0 0; }
+    100% { background-position: 26px 26px; }
+  }
+
+  .ambient-pulse {
+    animation: ambient-pulse 3.4s ease-in-out infinite;
+  }
+  @keyframes ambient-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50%      { opacity: 1;    transform: scale(1.18); }
+  }
+
+  /* Premium field focus — calm, intentional, tactile */
+  .field-cluster {
+    transition: box-shadow 0.35s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.35s ease, transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .field-cluster:hover {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.06), 0 6px 18px -14px hsl(var(--primary) / 0.18);
+  }
+  .field-cluster:focus-within {
+    border-color: hsl(var(--primary) / 0.42);
+    box-shadow:
+      0 0 0 4px hsl(var(--primary) / 0.09),
+      0 10px 28px -16px hsl(var(--primary) / 0.28),
+      inset 0 1px 0 hsl(var(--foreground) / 0.02);
+  }
+
+  /* Magnetic swap button — premium choreography */
+  .swap-magnetic {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, background-color 0.3s ease;
+  }
+  .swap-magnetic:hover {
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.08);
+    box-shadow: 0 0 0 4px hsl(var(--primary) / 0.08), 0 8px 20px -10px hsl(var(--primary) / 0.35);
+  }
+  .swap-magnetic:active {
+    transform: translate(-50%, -50%) rotate(180deg) scale(0.96);
+  }
+
+  /* Premium CTA bloom — quiet authority on hover */
+  .cta-bloom {
+    position: relative;
+    isolation: isolate;
+  }
+  .cta-bloom::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: radial-gradient(60% 100% at 50% 0%, hsl(var(--accent) / 0.35), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .cta-bloom:hover::before { opacity: 1; }
+
+  /* Calm AI signal transition — Bloomberg-quiet */
+  .signal-fade {
+    animation: signal-fade 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @keyframes signal-fade {
+    0%   { opacity: 0; transform: translateY(3px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Recommended option — quiet authority halo */
+  .ai-top-halo {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.18),
+      0 18px 44px -22px hsl(var(--primary) / 0.30),
+      0 4px 14px -8px hsl(var(--primary) / 0.18);
+  }
+
+  /* Result card — calm operational hover, never flashy */
+  .result-card {
+    transition: border-color 0.35s ease, box-shadow 0.4s cubic-bezier(0.32, 0.72, 0, 1), transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .result-card:hover {
+    border-color: hsl(var(--primary) / 0.22);
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.06),
+      0 18px 40px -24px hsl(var(--primary) / 0.22),
+      0 4px 12px -8px hsl(var(--primary) / 0.10);
+    transform: translateY(-1px);
+  }
+
+  /* Filter group — quiet collapsible motion */
+  .filter-group-trigger:hover .filter-group-title { color: hsl(var(--foreground)); }
+  .filter-active-dot {
+    display: inline-block;
+    height: 6px; width: 6px;
+    border-radius: 9999px;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
+  }
+
+  /* Sticky compare bar — premium floating authority */
+  .compare-floating {
+    box-shadow:
+      0 0 0 1px hsl(var(--border) / 0.8),
+      0 24px 48px -20px hsl(var(--primary) / 0.28),
+      0 6px 16px -8px hsl(var(--primary) / 0.14);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Tactile field surface — inner depth, calm focus */
+  .field-tactile {
+    transition: box-shadow 0.3s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.3s ease;
+    box-shadow:
+      inset 0 1px 0 hsl(var(--foreground) / 0.015),
+      inset 0 -1px 0 hsl(var(--foreground) / 0.02);
+  }
+  .field-tactile:hover {
+    background-color: hsl(var(--card));
+    box-shadow:
+      inset 0 1px 0 hsl(var(--foreground) / 0.02),
+      0 0 0 1px hsl(var(--primary) / 0.10);
+  }
+  .field-tactile:focus-within {
+    background-color: hsl(var(--card));
+    box-shadow:
+      inset 0 1px 0 hsl(var(--foreground) / 0.025),
+      0 0 0 1px hsl(var(--primary) / 0.22),
+      0 6px 18px -12px hsl(var(--primary) / 0.22);
+  }
+
+  /* Editorial hero headline rhythm */
+  .hero-headline {
+    font-feature-settings: "ss01", "cv11", "kern";
+    text-wrap: balance;
+  }
+
+  /* Quiet booking reassurance pill */
+  .reassurance-pill {
+    background: linear-gradient(180deg, hsl(var(--success-soft) / 0.55), hsl(var(--success-soft) / 0.25));
+    border: 1px solid hsl(var(--success) / 0.18);
+    color: hsl(var(--success));
+  }
+
+  /* Premium shimmer for skeleton loaders — calm, Bloomberg-quiet */
+  .travixis-shimmer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .travixis-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--foreground) / 0.04) 45%,
+      hsl(var(--foreground) / 0.07) 50%,
+      hsl(var(--foreground) / 0.04) 55%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: travixis-shimmer 1.6s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+  }
+  @keyframes travixis-shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  /* Production-grade focus-visible — accessible without visual noise */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--primary) / 0.55);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+    outline-color: hsl(var(--primary) / 0.65);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .hero-dots, .ambient-pulse, .signal-fade, .travixis-shimmer::after { animation: none; }
+    .result-card, .field-cluster, .swap-magnetic, .field-tactile { transition: none; }
+    .result-card:hover { transform: none; }
+  }
+}
